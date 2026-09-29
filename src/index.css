@@ -1839,6 +1839,81 @@ button {
   margin-left: auto;
 }
 
+/* Compact Parameter Bar in Mobile Mode */
+.frame-mobile .section-live-param-bar {
+  padding: 8px 12px;
+  gap: 8px;
+  font-size: 0.72rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.frame-mobile .section-live-param-bar .param-item {
+  gap: 4px;
+  font-size: 0.72rem;
+}
+.frame-mobile .section-live-param-bar .param-key {
+  font-size: 0.64rem;
+}
+.frame-mobile .section-live-param-bar .param-val {
+  font-size: 0.72rem;
+  max-width: 140px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.frame-mobile .section-live-param-bar .badge-item {
+  margin-left: 0;
+  width: 100%;
+  margin-top: 2px;
+}
+.frame-mobile .section-live-param-bar .badge-item .badge-pill {
+  font-size: 0.68rem;
+  padding: 2px 8px;
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .section-live-param-bar {
+    padding: 8px 12px;
+    gap: 8px;
+    font-size: 0.72rem;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .section-live-param-bar .param-item {
+    gap: 4px;
+    font-size: 0.72rem;
+  }
+  .section-live-param-bar .param-key {
+    font-size: 0.64rem;
+  }
+  .section-live-param-bar .param-val {
+    font-size: 0.72rem;
+    max-width: 140px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .section-live-param-bar .badge-item {
+    margin-left: 0;
+    width: 100%;
+    margin-top: 2px;
+  }
+  .section-live-param-bar .badge-item .badge-pill {
+    font-size: 0.68rem;
+    padding: 2px 8px;
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
 /* Section Live Canvas & Render Area */
 .section-live-canvas {
   width: 100%;
@@ -2377,6 +2452,13 @@ button {
   background: rgba(30, 17, 12, 0.85);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.elanor-scents-bar::-webkit-scrollbar {
+  display: none;
 }
 
 .scents-label {
@@ -2494,6 +2576,446 @@ button {
 .elanor-primary-cta:hover {
   background: #fde047;
   transform: translateY(-2px);
+}
+
+/* ================================================================
+   ELANOR PERFUMES - MOBILE VIEWPORT OPTIMIZATIONS
+   Applies to .is-mobile-view, .frame-mobile, and screens <= 768px
+   ================================================================ */
+.is-mobile-view.live-elanor-section,
+.frame-mobile .live-elanor-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.is-mobile-view .elanor-client-bar,
+.frame-mobile .elanor-client-bar {
+  padding: 8px 12px;
+  gap: 8px;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.is-mobile-view .elanor-client-info,
+.frame-mobile .elanor-client-info {
+  font-size: 0.74rem;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.is-mobile-view .elanor-client-actions,
+.frame-mobile .elanor-client-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  width: 100%;
+}
+
+.is-mobile-view .elanor-pass-btn,
+.frame-mobile .elanor-pass-btn,
+.is-mobile-view .elanor-open-btn,
+.frame-mobile .elanor-open-btn {
+  width: 100%;
+  justify-content: center;
+  padding: 6px 8px;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.is-mobile-view .elanor-scents-bar,
+.frame-mobile .elanor-scents-bar {
+  padding: 8px 12px;
+  gap: 6px;
+}
+
+.is-mobile-view .scents-label,
+.frame-mobile .scents-label {
+  font-size: 0.68rem;
+}
+
+.is-mobile-view .elanor-scent-btn,
+.frame-mobile .elanor-scent-btn {
+  padding: 4px 10px;
+  font-size: 0.7rem;
+}
+
+.is-mobile-view .elanor-hero-image-wrap,
+.frame-mobile .elanor-hero-image-wrap {
+  min-height: 520px;
+  height: 520px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.is-mobile-view .elanor-live-img,
+.frame-mobile .elanor-live-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+.is-mobile-view .elanor-overlay-info,
+.frame-mobile .elanor-overlay-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px 16px 22px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(18, 11, 8, 0.45) 15%,
+    rgba(18, 11, 8, 0.92) 50%,
+    rgba(18, 11, 8, 0.98) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-end;
+  gap: 12px;
+  box-sizing: border-box;
+}
+
+.is-mobile-view .elanor-overlay-text,
+.frame-mobile .elanor-overlay-text {
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.is-mobile-view .elanor-pill-badge,
+.frame-mobile .elanor-pill-badge {
+  font-size: 0.68rem;
+  padding: 3px 9px;
+  margin-bottom: 2px;
+  align-self: flex-start;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.is-mobile-view .elanor-overlay-heading,
+.frame-mobile .elanor-overlay-heading {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.45rem !important;
+  font-weight: 700;
+  line-height: 1.22 !important;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  margin: 0;
+}
+
+.is-mobile-view .elanor-overlay-sub,
+.frame-mobile .elanor-overlay-sub {
+  font-size: 0.8rem !important;
+  line-height: 1.45 !important;
+  color: rgba(255, 255, 255, 0.82);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.is-mobile-view .elanor-overlay-cta,
+.frame-mobile .elanor-overlay-cta {
+  width: 100%;
+  margin-top: 2px;
+}
+
+.is-mobile-view .elanor-primary-cta,
+.frame-mobile .elanor-primary-cta {
+  width: 100%;
+  justify-content: center;
+  padding: 11px 18px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  border-radius: var(--radius-pill);
+  box-sizing: border-box;
+}
+
+/* Media Query Support for Mobile Screens */
+@media (max-width: 768px) {
+  .live-elanor-section .elanor-client-bar {
+    padding: 8px 12px;
+    gap: 8px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .live-elanor-section .elanor-client-info {
+    font-size: 0.74rem;
+    justify-content: center;
+    gap: 6px;
+    text-align: center;
+  }
+  .live-elanor-section .elanor-client-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    width: 100%;
+  }
+  .live-elanor-section .elanor-pass-btn,
+  .live-elanor-section .elanor-open-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 6px 8px;
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+  .live-elanor-section .elanor-scents-bar {
+    padding: 8px 12px;
+    gap: 6px;
+  }
+  .live-elanor-section .scents-label {
+    font-size: 0.68rem;
+  }
+  .live-elanor-section .elanor-scent-btn {
+    padding: 4px 10px;
+    font-size: 0.7rem;
+  }
+  .live-elanor-section .elanor-hero-image-wrap {
+    min-height: 520px;
+    height: 520px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .live-elanor-section .elanor-live-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
+  }
+  .live-elanor-section .elanor-overlay-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px 16px 22px;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(18, 11, 8, 0.45) 15%,
+      rgba(18, 11, 8, 0.92) 50%,
+      rgba(18, 11, 8, 0.98) 100%
+    );
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-end;
+    gap: 12px;
+    box-sizing: border-box;
+  }
+  .live-elanor-section .elanor-overlay-text {
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .live-elanor-section .elanor-pill-badge {
+    font-size: 0.68rem;
+    padding: 3px 9px;
+    margin-bottom: 2px;
+    align-self: flex-start;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .live-elanor-section .elanor-overlay-heading {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.45rem !important;
+    font-weight: 700;
+    line-height: 1.22 !important;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+    margin: 0;
+  }
+  .live-elanor-section .elanor-overlay-sub {
+    font-size: 0.8rem !important;
+    line-height: 1.45 !important;
+    color: rgba(255, 255, 255, 0.82);
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .live-elanor-section .elanor-overlay-cta {
+    width: 100%;
+    margin-top: 2px;
+  }
+  .live-elanor-section .elanor-primary-cta {
+    width: 100%;
+    justify-content: center;
+    padding: 11px 18px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    border-radius: var(--radius-pill);
+    box-sizing: border-box;
+  }
+}
+
+/* Gut Health Grid in Mobile Mode */
+.is-mobile-view.live-gut-health-section,
+.frame-mobile .live-gut-health-section {
+  padding: 22px 14px 26px;
+  gap: 16px;
+}
+.is-mobile-view .gh-header-row,
+.frame-mobile .gh-header-row {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding-bottom: 14px;
+}
+.is-mobile-view .gh-header-right,
+.frame-mobile .gh-header-right {
+  align-items: flex-start;
+  text-align: left;
+  max-width: 100%;
+}
+.is-mobile-view .gh-main-heading,
+.frame-mobile .gh-main-heading {
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+.is-mobile-view .gh-cards-grid,
+.frame-mobile .gh-cards-grid {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.is-mobile-view .gh-product-card,
+.frame-mobile .gh-product-card {
+  padding: 12px 10px;
+}
+.is-mobile-view .gh-jar-stage,
+.frame-mobile .gh-jar-stage {
+  height: 90px;
+  margin: 6px 0 8px;
+}
+.is-mobile-view .gh-rendered-jar,
+.frame-mobile .gh-rendered-jar {
+  transform: scale(0.8);
+}
+.is-mobile-view .gh-card-title,
+.frame-mobile .gh-card-title {
+  font-size: 0.84rem;
+  margin: 6px 0 4px;
+}
+.is-mobile-view .gh-cta-btn,
+.frame-mobile .gh-cta-btn {
+  padding: 7px 10px;
+  font-size: 0.72rem;
+}
+.is-mobile-view .gh-card-price,
+.frame-mobile .gh-card-price {
+  font-size: 0.66rem;
+}
+
+@media (max-width: 768px) {
+  .live-gut-health-section {
+    padding: 22px 14px 26px;
+    gap: 16px;
+  }
+  .live-gut-health-section .gh-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding-bottom: 14px;
+  }
+  .live-gut-health-section .gh-header-right {
+    align-items: flex-start;
+    text-align: left;
+    max-width: 100%;
+  }
+  .live-gut-health-section .gh-main-heading {
+    font-size: 1.35rem;
+    line-height: 1.2;
+  }
+  .live-gut-health-section .gh-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .live-gut-health-section .gh-product-card {
+    padding: 12px 10px;
+  }
+  .live-gut-health-section .gh-jar-stage {
+    height: 90px;
+    margin: 6px 0 8px;
+  }
+  .live-gut-health-section .gh-rendered-jar {
+    transform: scale(0.8);
+  }
+  .live-gut-health-section .gh-card-title {
+    font-size: 0.84rem;
+    margin: 6px 0 4px;
+  }
+  .live-gut-health-section .gh-cta-btn {
+    padding: 7px 10px;
+    font-size: 0.72rem;
+  }
+  .live-gut-health-section .gh-card-price {
+    font-size: 0.66rem;
+  }
+}
+
+/* TikTok Viral Edit in Mobile Mode */
+.is-mobile-view.live-hero-split-section,
+.frame-mobile .live-hero-split-section {
+  grid-template-columns: 1fr;
+  gap: 20px;
+  padding: 22px 16px;
+  min-height: auto;
+}
+.is-mobile-view .hs-headline-title,
+.frame-mobile .hs-headline-title {
+  font-size: 1.65rem;
+  line-height: 1.15;
+}
+.is-mobile-view .hs-editorial-desc,
+.frame-mobile .hs-editorial-desc {
+  font-size: 0.85rem;
+}
+.is-mobile-view .hs-primary-action-btn,
+.frame-mobile .hs-primary-action-btn {
+  width: 100%;
+  justify-content: center;
+  padding: 12px 18px;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 768px) {
+  .live-hero-split-section {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 22px 16px;
+    min-height: auto;
+  }
+  .live-hero-split-section .hs-headline-title {
+    font-size: 1.65rem;
+    line-height: 1.15;
+  }
+  .live-hero-split-section .hs-editorial-desc {
+    font-size: 0.85rem;
+  }
+  .live-hero-split-section .hs-primary-action-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 12px 18px;
+    font-size: 0.8rem;
+  }
 }
 
 /* ================================================================

@@ -61,7 +61,7 @@ const SECTIONS_DATA = [
 /* ====================================================================
    BUILT SECTION 1: Product Showcase (Seed Gut Health Grid)
    ==================================================================== */
-const GutHealthGridSection = ({ heading, subtitle, cta, showBadge, badgeText }) => {
+const GutHealthGridSection = ({ heading, subtitle, cta, showBadge, badgeText, isMobile }) => {
   const [addedCard, setAddedCard] = useState(null);
 
   const products = [
@@ -118,7 +118,7 @@ const GutHealthGridSection = ({ heading, subtitle, cta, showBadge, badgeText }) 
   };
 
   return (
-    <div className="live-gut-health-section">
+    <div className={`live-gut-health-section ${isMobile ? 'is-mobile-view' : ''}`}>
       {/* Section Header */}
       <div className="gh-header-row">
         <div className="gh-header-left">
@@ -210,7 +210,7 @@ const GutHealthGridSection = ({ heading, subtitle, cta, showBadge, badgeText }) 
 /* ====================================================================
    BUILT SECTION 2: Elanor Perfumes (Luxury Fragrance Editorial Hero)
    ==================================================================== */
-const ElanorPerfumesSection = ({ heading, subtitle, cta, showBadge, badgeText }) => {
+const ElanorPerfumesSection = ({ heading, subtitle, cta, showBadge, badgeText, isMobile }) => {
   const [copiedPass, setCopiedPass] = useState(false);
   const [activeScent, setActiveScent] = useState('Cherry ↗');
 
@@ -223,7 +223,7 @@ const ElanorPerfumesSection = ({ heading, subtitle, cta, showBadge, badgeText })
   };
 
   return (
-    <div className="live-elanor-section">
+    <div className={`live-elanor-section ${isMobile ? 'is-mobile-view' : ''}`}>
       {/* Top Banner Alert for Client Live Store */}
       <div className="elanor-client-bar">
         <div className="elanor-client-info">
@@ -305,11 +305,11 @@ const ElanorPerfumesSection = ({ heading, subtitle, cta, showBadge, badgeText })
 /* ====================================================================
    BUILT SECTION 3: Hero Split Spotlight (The TikTok Edit with Photographic Products)
    ==================================================================== */
-const HeroSplitSection = ({ heading, subtitle, cta, showBadge, badgeText }) => {
+const HeroSplitSection = ({ heading, subtitle, cta, showBadge, badgeText, isMobile }) => {
   const [activeHotspot, setActiveHotspot] = useState(null);
 
   return (
-    <div className="live-hero-split-section">
+    <div className={`live-hero-split-section ${isMobile ? 'is-mobile-view' : ''}`}>
       {/* Left Column: Narrative & Conversion Engine */}
       <div className="hs-left-column">
         {showBadge && (
@@ -1020,6 +1020,7 @@ export const ShopifyCustomizer = () => {
                           cta={activeCta}
                           showBadge={showBadge}
                           badgeText={activeBadge}
+                          isMobile={viewMode === 'mobile'}
                         />
                       )}
 
@@ -1030,6 +1031,7 @@ export const ShopifyCustomizer = () => {
                           cta={activeCta}
                           showBadge={showBadge}
                           badgeText={activeBadge}
+                          isMobile={viewMode === 'mobile'}
                         />
                       )}
 
@@ -1040,6 +1042,7 @@ export const ShopifyCustomizer = () => {
                           cta={activeCta}
                           showBadge={showBadge}
                           badgeText={activeBadge}
+                          isMobile={viewMode === 'mobile'}
                         />
                       )}
                     </div>
