@@ -48,6 +48,54 @@ export const projectsData = [
     gradient: 'linear-gradient(135deg, #1c0e0a 0%, #3d1d15 50%, #683023 100%)'
   },
   {
+    id: 'lumea-skincare',
+    title: 'Lumea Skincare',
+    category: 'Shopify Stores',
+    categoryKey: 'shopify',
+    subtitle: 'Editorial D2C Skincare Storefront (ShopZ Theme)',
+    badge: 'Live Client Storefront',
+    metric: 'OS 2.0 • Shoppable UGC',
+    liveUrl: 'https://shopz-theme.myshopify.com/',
+    password: 'Vee',
+    description: 'Clean editorial Shopify Online Store 2.0 skincare storefront featuring sage-green mega-menu navigation, inline-media headline banners, an interactive 3-step skincare routine builder, shoppable lifestyle photo/video grids, and a free-shipping cart drawer.',
+    role: 'Lead Shopify Theme Developer',
+    duration: '1 Week (AI-Accelerated)',
+    tags: ['Shopify OS 2.0', 'Liquid Coding', 'Shoppable UGC', 'Routine Builder', 'Cart Drawer'],
+    highlights: [
+      'Interactive 3-step skincare routine accordion (Cleansers, Serums, Toners) with direct collection CTAs',
+      'Shoppable lifestyle photo & video grid with concern tabs and floating one-click Quick Add pins',
+      'Slide-over cart drawer with live INR free-shipping threshold bar, wishlist counter, and predictive search',
+      'Live client storefront: https://shopz-theme.myshopify.com/ (password: Vee)'
+    ],
+    liquidSnippet: `{% comment %}
+  ==============================================================
+  Lumea Skincare (ShopZ): Interactive Routine Builder & Shoppable UGC
+  Architected in Shopify Online Store 2.0 Liquid
+  ==============================================================
+{% endcomment %}
+<section class="skincare-routine-wrapper" data-section-id="{{ section.id }}">
+  <div class="routine-steps">
+    {% for block in section.blocks %}
+      <details class="routine-step-item" {% if forloop.first %}open{% endif %}>
+        <summary class="routine-step-trigger">
+          <span class="step-num">STEP {{ forloop.index }}</span>
+          <span class="step-title">{{ block.settings.step_title }}</span>
+        </summary>
+        <div class="routine-step-body">
+          <p>{{ block.settings.step_description }}</p>
+          <a href="{{ block.settings.collection_url }}" class="btn-pill-dark">
+            {{ block.settings.cta_label }}
+          </a>
+        </div>
+      </details>
+    {% endfor %}
+  </div>
+</section>`,
+    color: '#1c2a21',
+    accentColor: '#9caf88',
+    gradient: 'linear-gradient(135deg, #141f18 0%, #24382b 50%, #3a5241 100%)'
+  },
+  {
     id: 'glamour-studio-salon',
     title: 'Glamour Studio Salon',
     category: 'React Websites',

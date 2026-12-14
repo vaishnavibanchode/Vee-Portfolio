@@ -6,6 +6,7 @@ export const Contact = () => {
   const email = 'vaishnavibanchode@gmail.com';
   const phone = '+91 9529640557';
   const rawPhone = '9529640557';
+  const waShortLink = 'https://walink.me/sv7d06';
   const location = 'Nashik, Maharashtra, India (Available Worldwide)';
   const linkedin = 'https://www.linkedin.com/in/vaishnavibanchode';
 
@@ -15,7 +16,7 @@ export const Contact = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    budget: '$500 - $1,500',
+    budget: '₹25,000 - ₹65,000',
     message: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -32,25 +33,61 @@ export const Contact = () => {
     }
   };
 
-  const handleSubmit = (e) => {
+  const buildWhatsAppInquiryUrl = () => {
+    const lines = [
+      `Hi Vaishnavi! I submitted a project inquiry from your portfolio:`,
+      ``,
+      `*Name:* ${formData.name}`,
+      `*Email:* ${formData.email}`,
+      `*Project Type:* ${projectType}`,
+      `*Budget:* ${formData.budget}`,
+      `*Details:* ${formData.message}`
+    ];
+    return `https://wa.me/91${rawPhone}?text=${encodeURIComponent(lines.join('\n'))}`;
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate rapid response & trigger festive confetti
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSubmitted(true);
+    const waUrl = buildWhatsAppInquiryUrl();
+
+    // Optional silent email delivery via Web3Forms if VITE_WEB3FORMS_KEY is set
+    const web3Key = import.meta.env.VITE_WEB3FORMS_KEY;
+    if (web3Key) {
       try {
-        confetti({
-          particleCount: 80,
-          spread: 70,
-          origin: { y: 0.6 },
-          colors: ['#0f4c52', '#ff6b35', '#efefec', '#2098a5']
+        await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            access_key: web3Key,
+            subject: `New Portfolio Inquiry: ${projectType} (${formData.name})`,
+            from_name: formData.name,
+            email: formData.email,
+            project_type: projectType,
+            budget: formData.budget,
+            message: formData.message,
+          }),
         });
-      } catch (err) {
-        // Fallback gracefully if canvas-confetti is not loaded
+      } catch {
+        // Continue to WhatsApp handoff even if email endpoint fails
       }
-    }, 600);
+    }
+
+    setIsSubmitting(false);
+    setIsSubmitted(true);
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+    try {
+      confetti({
+        particleCount: 80,
+        spread: 70,
+        origin: { y: 0.6 },
+        colors: ['#0f4c52', '#ff6b35', '#efefec', '#2098a5']
+      });
+    } catch (err) {
+      // Fallback gracefully if canvas-confetti is not loaded
+    }
   };
 
   const projectTypes = [
@@ -138,7 +175,7 @@ export const Contact = () => {
                   <span className="channel-value">Quick Chat Available</span>
                 </div>
                 <a
-                  href={`https://wa.me/91${rawPhone}?text=Hi%20Vaishnavi,%20I'd%20like%20to%20discuss%20a%20Shopify%20project!`}
+                  href={waShortLink}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-whatsapp"
@@ -185,18 +222,38 @@ export const Contact = () => {
                   </div>
                   <h3 className="success-title">Thank You, {formData.name || 'Friend'}!</h3>
                   <p className="success-desc">
-                    Your inquiry regarding <strong>{projectType}</strong> has been received.
-                    I will review your requirements and reach out to <strong>{formData.email}</strong> within 2-4 hours.
+                    Your inquiry regarding <strong>{projectType}</strong> is ready to send on WhatsApp.
+                    If WhatsApp didn&apos;t open automatically, click below to send your pre-filled message directly.
                   </p>
-                  <button
-                    className="btn-secondary mt-4"
-                    onClick={() => {
-                      setIsSubmitted(false);
-                      setFormData({ name: '', email: '', budget: '$500 - $1,500', message: '' });
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      gap: '12px',
+                      justifyContent: 'center',
+                      marginTop: '16px',
                     }}
                   >
-                    Send Another Inquiry
-                  </button>
+                    <a
+                      href={buildWhatsAppInquiryUrl()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-whatsapp"
+                    >
+                      <MessageSquare size={16} />
+                      <span>Send on WhatsApp</span>
+                      <ArrowUpRight size={14} />
+                    </a>
+                    <button
+                      className="btn-secondary"
+                      onClick={() => {
+                        setIsSubmitted(false);
+                        setFormData({ name: '', email: '', budget: '₹25,000 - ₹65,000', message: '' });
+                      }}
+                    >
+                      Send Another Inquiry
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="inquiry-form">
@@ -256,9 +313,9 @@ export const Contact = () => {
                       value={formData.budget}
                       onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
                     >
-                      <option value="$300 - $800">$300 - $800 (Single Custom Section / Fixes)</option>
-                      <option value="$800 - $2,000">$800 - $2,000 (Multiple Custom Sections / Landing Page)</option>
-                      <option value="$2,000 - $5,000+">$2,000 - $5,000+ (Full Store Build & Theme Architecture)</option>
+                      <option value="₹25,000 - ₹65,000">₹25,000 - ₹65,000 (Single Custom Section / Fixes)</option>
+                      <option value="₹65,000 - ₹1,70,000">₹65,000 - ₹1,70,000 (Multiple Custom Sections / Landing Page)</option>
+                      <option value="₹1,70,000 - ₹4,25,000+">₹1,70,000 - ₹4,25,000+ (Full Store Build & Theme Architecture)</option>
                       <option value="Flexible / Retainer">Flexible / Monthly Development Retainer</option>
                     </select>
                   </div>

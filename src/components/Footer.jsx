@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowUp, Heart, ShoppingBag, Sparkles, Linkedin, Mail, Phone } from 'lucide-react';
+import { ArrowUp, Heart, ShoppingBag, Sparkles, Linkedin, Mail, Phone, MessageSquare } from 'lucide-react';
 
 export const Footer = () => {
   const [currentTime, setCurrentTime] = useState('');
@@ -104,6 +104,15 @@ export const Footer = () => {
               <a href="tel:9529640557" className="footer-contact-link">
                 <Phone size={15} className="text-teal" />
                 <span>+91 9529640557</span>
+              </a>
+              <a
+                href="https://walink.me/sv7d06"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-contact-link"
+              >
+                <MessageSquare size={15} className="text-teal" />
+                <span>WhatsApp Direct Chat</span>
               </a>
               <a
                 href="https://www.linkedin.com/in/vaishnavibanchode"
