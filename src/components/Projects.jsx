@@ -9,9 +9,7 @@ export const Projects = () => {
   const categories = [
     { key: 'all', label: 'All Projects' },
     { key: 'shopify', label: 'Shopify Stores' },
-    { key: 'sections', label: 'Custom Sections' },
     { key: 'react', label: 'React Websites' },
-    { key: 'design', label: 'UI/UX & Figma' },
   ];
 
   const filteredProjects = activeCategory === 'all'

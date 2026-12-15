@@ -16,7 +16,7 @@ export const Contact = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    budget: '₹25,000 - ₹65,000',
+    budget: '₹3,500 - ₹10,000',
     message: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -313,10 +313,10 @@ export const Contact = () => {
                       value={formData.budget}
                       onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
                     >
-                      <option value="₹25,000 - ₹65,000">₹25,000 - ₹65,000 (Single Custom Section / Fixes)</option>
-                      <option value="₹65,000 - ₹1,70,000">₹65,000 - ₹1,70,000 (Multiple Custom Sections / Landing Page)</option>
-                      <option value="₹1,70,000 - ₹4,25,000+">₹1,70,000 - ₹4,25,000+ (Full Store Build & Theme Architecture)</option>
-                      <option value="Flexible / Retainer">Flexible / Monthly Development Retainer</option>
+                      <option value="₹3,500 - ₹10,000">₹3,500 - ₹10,000 (Single Custom Section / Fixes)</option>
+                      <option value="₹15,000 - ₹35,000">₹15,000 - ₹35,000 (Multiple Sections / React Landing Page)</option>
+                      <option value="₹35,000 - ₹85,000">₹35,000 - ₹85,000 (Full Store Build & Theme Architecture)</option>
+                      <option value="Flexible / Monthly Retainer (₹10,000+/mo)">Flexible / Monthly Retainer (₹10,000+/mo)</option>
                     </select>
                   </div>
 
