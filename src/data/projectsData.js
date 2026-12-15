@@ -1,53 +1,5 @@
 export const projectsData = [
   {
-    id: 'elanor-perfumes',
-    title: 'Elanor Perfumes',
-    category: 'Shopify Stores',
-    categoryKey: 'shopify',
-    subtitle: 'Where Luxury Meets Everyday Elegance',
-    badge: 'Live Client Storefront',
-    metric: '98 Mobile Speed • OS 2.0',
-    liveUrl: 'https://elanor-i98vwytj.myshopify.com',
-    password: 'Vee',
-    description: 'Bespoke Shopify Online Store 2.0 luxury perfume storefront with custom scent category selectors (Jasmine, Rose, Vanilla, Melon, Amber, Cherry), floating glass buy-cards, and zero third-party app bloat.',
-    role: 'Lead Shopify Theme Developer',
-    duration: '1 Week (AI-Accelerated)',
-    image: '/sections/elanor-perfumes-hero.png',
-    tags: ['Shopify OS 2.0', 'Liquid Coding', 'Scent Selectors', 'Glassmorphism', 'Zero App Bloat'],
-    highlights: [
-      'Interactive Liquid scent selector pills with instant product visual filtering',
-      'Floating glass buy-card for signature fragrance (PHLUR CHERRY STEM)',
-      'Sub-second mobile loading speed with 98 Lighthouse performance score',
-      'Password-protected live client store: https://elanor-i98vwytj.myshopify.com (password: Vee)'
-    ],
-    liquidSnippet: `{% comment %}
-  ==============================================================
-  Elanor Perfumes: Bespoke Editorial Hero & Scent Selector
-  Architected by Vaishnavi Banchode (Shopify OS 2.0 Native)
-  ==============================================================
-{% endcomment %}
-<section class="elanor-hero-section" data-section-id="{{ section.id }}">
-  <div class="elanor-scent-selectors">
-    {% for block in section.blocks %}
-      <a href="{{ block.settings.collection_url }}" class="scent-pill-link">
-        <span>{{ block.settings.scent_name }}</span> &nearr;
-      </a>
-    {% endfor %}
-  </div>
-
-  <div class="elanor-hero-card glass-panel">
-    <div class="elanor-product-meta">
-      <span class="product-type">{{ section.settings.product_category }}</span>
-      <h3 class="product-title">{{ section.settings.featured_perfume }}</h3>
-      <span class="product-price">{{ section.settings.price }}</span>
-    </div>
-  </div>
-</section>`,
-    color: '#3b1c14',
-    accentColor: '#e08365',
-    gradient: 'linear-gradient(135deg, #1c0e0a 0%, #3d1d15 50%, #683023 100%)'
-  },
-  {
     id: 'lumea-skincare',
     title: 'Lumea Skincare',
     category: 'Shopify Stores',
@@ -183,6 +135,54 @@ export const projectsData = [
     color: '#2b1b16',
     accentColor: '#c5a46d',
     gradient: 'linear-gradient(135deg, #1b110d 0%, #2b1b16 55%, #5c3d2e 100%)'
+  },
+  {
+    id: 'elanor-perfumes',
+    title: 'Elanor Perfumes',
+    category: 'Shopify Stores',
+    categoryKey: 'shopify',
+    subtitle: 'Where Luxury Meets Everyday Elegance',
+    badge: 'Live Client Storefront',
+    metric: '98 Mobile Speed • OS 2.0',
+    liveUrl: 'https://elanor-i98vwytj.myshopify.com',
+    password: 'Vee',
+    description: 'Bespoke Shopify Online Store 2.0 luxury perfume storefront with custom scent category selectors (Jasmine, Rose, Vanilla, Melon, Amber, Cherry), floating glass buy-cards, and zero third-party app bloat.',
+    role: 'Lead Shopify Theme Developer',
+    duration: '1 Week (AI-Accelerated)',
+    image: '/sections/elanor-perfumes-hero.png',
+    tags: ['Shopify OS 2.0', 'Liquid Coding', 'Scent Selectors', 'Glassmorphism', 'Zero App Bloat'],
+    highlights: [
+      'Interactive Liquid scent selector pills with instant product visual filtering',
+      'Floating glass buy-card for signature fragrance (PHLUR CHERRY STEM)',
+      'Sub-second mobile loading speed with 98 Lighthouse performance score',
+      'Password-protected live client store: https://elanor-i98vwytj.myshopify.com (password: Vee)'
+    ],
+    liquidSnippet: `{% comment %}
+  ==============================================================
+  Elanor Perfumes: Bespoke Editorial Hero & Scent Selector
+  Architected by Vaishnavi Banchode (Shopify OS 2.0 Native)
+  ==============================================================
+{% endcomment %}
+<section class="elanor-hero-section" data-section-id="{{ section.id }}">
+  <div class="elanor-scent-selectors">
+    {% for block in section.blocks %}
+      <a href="{{ block.settings.collection_url }}" class="scent-pill-link">
+        <span>{{ block.settings.scent_name }}</span> &nearr;
+      </a>
+    {% endfor %}
+  </div>
+
+  <div class="elanor-hero-card glass-panel">
+    <div class="elanor-product-meta">
+      <span class="product-type">{{ section.settings.product_category }}</span>
+      <h3 class="product-title">{{ section.settings.featured_perfume }}</h3>
+      <span class="product-price">{{ section.settings.price }}</span>
+    </div>
+  </div>
+</section>`,
+    color: '#3b1c14',
+    accentColor: '#e08365',
+    gradient: 'linear-gradient(135deg, #1c0e0a 0%, #3d1d15 50%, #683023 100%)'
   },
   {
     id: 'glamour-studio-salon',
