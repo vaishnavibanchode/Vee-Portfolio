@@ -140,6 +140,51 @@ export const projectsData = [
     gradient: 'linear-gradient(135deg, #13261c 0%, #234332 55%, #386d50 100%)'
   },
   {
+    id: 'nova-studio-bags',
+    title: 'Nova Studio — Luxe Bag',
+    category: 'Shopify Stores',
+    categoryKey: 'shopify',
+    subtitle: 'Quiet-Luxury Handbags & Leather Accessories Storefront',
+    badge: 'Live Shopify Preview',
+    metric: 'OS 2.0 • Curtain Footer UI',
+    liveUrl: 'https://0bri5infftoqmhm5-73135128739.shopifypreview.com',
+    password: 'Vee',
+    description: 'Warm quiet-luxury Shopify Online Store 2.0 storefront for women’s handbags and leather accessories—featuring a curtain-reveal footer, scroll-triggered word manifesto with SVG underline, video occasion cards, and a 3D overlapping testimonial carousel.',
+    role: 'Lead Shopify Theme Developer',
+    duration: '1 Week (AI-Accelerated)',
+    tags: ['Shopify OS 2.0', 'Liquid Coding', 'Curtain Footer', '3D Carousel', 'Glassmorphism'],
+    highlights: [
+      'Curtain-reveal fixed footer unveiling seamlessly beneath a rounded #MainContent container',
+      'Scroll-triggered word-by-word brand manifesto paired with a custom hand-drawn SVG squiggle underline',
+      'Shop by Occasion video portrait cards, 3D overlapping client review slider, and glassmorphic craftsmanship grid',
+      'Live preview store: https://0bri5infftoqmhm5-73135128739.shopifypreview.com (password: Vee)'
+    ],
+    liquidSnippet: `{% comment %}
+  ==============================================================
+  Nova Studio (Luxe Bag): Curtain-Reveal Footer & Occasion Grid
+  Architected in Shopify Online Store 2.0 Liquid
+  ==============================================================
+{% endcomment %}
+<section class="nova-occasion-section" data-section-id="{{ section.id }}">
+  <div class="occasion-grid">
+    {% for block in section.blocks %}
+      <article class="occasion-card">
+        {{ block.settings.occasion_video | video_tag: autoplay: true, loop: true, muted: true }}
+        <div class="occasion-overlay">
+          <h3 class="font-playfair">{{ block.settings.occasion_title }}</h3>
+          <a href="{{ block.settings.collection_url }}" class="btn-pill-outline">
+            Shop Now &rarr;
+          </a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>`,
+    color: '#2b1b16',
+    accentColor: '#c5a46d',
+    gradient: 'linear-gradient(135deg, #1b110d 0%, #2b1b16 55%, #5c3d2e 100%)'
+  },
+  {
     id: 'glamour-studio-salon',
     title: 'Glamour Studio Salon',
     category: 'React Websites',
