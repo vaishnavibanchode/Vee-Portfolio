@@ -1,10 +1,18 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Code, ExternalLink, Sparkles, X, CheckCircle, Eye, Layers } from 'lucide-react';
+import { ArrowUpRight, Code, ExternalLink, Sparkles, X, CheckCircle, Eye, Layers, KeyRound, Copy, Check } from 'lucide-react';
 import { projectsData } from '../data/projectsData';
 
 export const Projects = () => {
   const [activeCategory, setActiveCategory] = useState('all');
   const [selectedProject, setSelectedProject] = useState(null);
+  const [copiedId, setCopiedId] = useState(null);
+
+  const handleCopyPassword = (e, projectId, password) => {
+    e.stopPropagation();
+    navigator.clipboard.writeText(password);
+    setCopiedId(projectId);
+    setTimeout(() => setCopiedId(null), 2000);
+  };
 
   const categories = [
     { key: 'all', label: 'All Projects' },
@@ -116,6 +124,38 @@ export const Projects = () => {
                   ))}
                 </div>
 
+                {/* Storefront Password Copy Bar (if password-protected) */}
+                {project.password && (
+                  <div
+                    className="project-password-box"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <div className="password-info">
+                      <KeyRound size={13} className="text-teal" />
+                      <span className="password-label">Store Pass:</span>
+                      <code className="password-code">{project.password}</code>
+                    </div>
+                    <button
+                      type="button"
+                      className="btn-copy-pass"
+                      onClick={(e) => handleCopyPassword(e, project.id, project.password)}
+                      title={`Copy password (${project.password})`}
+                    >
+                      {copiedId === project.id ? (
+                        <>
+                          <Check size={12} />
+                          <span>Copied!</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy size={12} />
+                          <span>Copy</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                )}
+
                 {/* Bottom CTA bar */}
                 <div className="project-bottom-bar">
                   <span className="turnaround-label">
@@ -175,6 +215,35 @@ export const Projects = () => {
                   <strong>Role:</strong> {selectedProject.role} • <strong>Delivery Time:</strong> {selectedProject.duration}
                 </p>
               </div>
+
+              {selectedProject.password && (
+                <div className="modal-password-bar">
+                  <div className="password-info">
+                    <KeyRound size={15} className="text-teal" />
+                    <span className="password-label">Storefront Password:</span>
+                    <code className="password-code">{selectedProject.password}</code>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn-copy-pass"
+                    onClick={(e) =>
+                      handleCopyPassword(e, `modal-${selectedProject.id}`, selectedProject.password)
+                    }
+                  >
+                    {copiedId === `modal-${selectedProject.id}` ? (
+                      <>
+                        <Check size={13} />
+                        <span>Copied!</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy size={13} />
+                        <span>Copy Password</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              )}
 
               {/* Highlights & Engineering Details */}
               <div className="modal-section-block">
