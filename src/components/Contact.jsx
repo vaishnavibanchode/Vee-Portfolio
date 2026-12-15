@@ -16,6 +16,7 @@ export const Contact = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
+    phone: '',
     budget: '₹3,500 - ₹10,000',
     message: ''
   });
@@ -39,6 +40,7 @@ export const Contact = () => {
       ``,
       `*Name:* ${formData.name}`,
       `*Email:* ${formData.email}`,
+      `*Phone:* ${formData.phone}`,
       `*Project Type:* ${projectType}`,
       `*Budget:* ${formData.budget}`,
       `*Details:* ${formData.message}`
@@ -64,6 +66,7 @@ export const Contact = () => {
             subject: `New Portfolio Inquiry: ${projectType} (${formData.name})`,
             from_name: formData.name,
             email: formData.email,
+            phone: formData.phone,
             project_type: projectType,
             budget: formData.budget,
             message: formData.message,
@@ -248,7 +251,13 @@ export const Contact = () => {
                       className="btn-secondary"
                       onClick={() => {
                         setIsSubmitted(false);
-                        setFormData({ name: '', email: '', budget: '₹25,000 - ₹65,000', message: '' });
+                        setFormData({
+                          name: '',
+                          email: '',
+                          phone: '',
+                          budget: '₹3,500 - ₹10,000',
+                          message: '',
+                        });
                       }}
                     >
                       Send Another Inquiry
@@ -282,7 +291,7 @@ export const Contact = () => {
                   {/* Name and Email */}
                   <div className="form-row-2">
                     <div className="form-group">
-                      <label className="form-label">Your Name</label>
+                      <label className="form-label">Your Name *</label>
                       <input
                         type="text"
                         required
@@ -293,7 +302,7 @@ export const Contact = () => {
                       />
                     </div>
                     <div className="form-group">
-                      <label className="form-label">Your Email</label>
+                      <label className="form-label">Your Email *</label>
                       <input
                         type="email"
                         required
@@ -305,24 +314,40 @@ export const Contact = () => {
                     </div>
                   </div>
 
-                  {/* Budget Selector */}
-                  <div className="form-group">
-                    <label className="form-label">Estimated Budget / Scope</label>
-                    <select
-                      className="form-input form-select"
-                      value={formData.budget}
-                      onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                    >
-                      <option value="₹3,500 - ₹10,000">₹3,500 - ₹10,000 (Single Custom Section / Fixes)</option>
-                      <option value="₹15,000 - ₹35,000">₹15,000 - ₹35,000 (Multiple Sections / React Landing Page)</option>
-                      <option value="₹35,000 - ₹85,000">₹35,000 - ₹85,000 (Full Store Build & Theme Architecture)</option>
-                      <option value="Flexible / Monthly Retainer (₹10,000+/mo)">Flexible / Monthly Retainer (₹10,000+/mo)</option>
-                    </select>
+                  {/* Phone and Budget */}
+                  <div className="form-row-2">
+                    <div className="form-group">
+                      <label className="form-label">Phone / WhatsApp Number *</label>
+                      <input
+                        type="tel"
+                        required
+                        minLength={7}
+                        pattern="[0-9+\-\s()]{7,20}"
+                        className="form-input"
+                        placeholder="+91 98765 43210"
+                        value={formData.phone}
+                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      />
+                    </div>
+                    <div className="form-group">
+                      <label className="form-label">Estimated Budget / Scope *</label>
+                      <select
+                        required
+                        className="form-input form-select"
+                        value={formData.budget}
+                        onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
+                      >
+                        <option value="₹3,500 - ₹10,000">₹3,500 - ₹10,000 (Single Custom Section / Fixes)</option>
+                        <option value="₹15,000 - ₹35,000">₹15,000 - ₹35,000 (Multiple Sections / React Landing Page)</option>
+                        <option value="₹35,000 - ₹85,000">₹35,000 - ₹85,000 (Full Store Build & Theme Architecture)</option>
+                        <option value="Flexible / Monthly Retainer (₹10,000+/mo)">Flexible / Monthly Retainer (₹10,000+/mo)</option>
+                      </select>
+                    </div>
                   </div>
 
                   {/* Message */}
                   <div className="form-group">
-                    <label className="form-label">Project Details &amp; Goals</label>
+                    <label className="form-label">Project Details &amp; Goals *</label>
                     <textarea
                       rows={4}
                       required
