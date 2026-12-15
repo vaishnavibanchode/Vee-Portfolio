@@ -5012,3 +5012,145 @@ button {
 .modal-footer {
   flex-wrap: wrap;
 }
+
+/* ================================================================
+   14. MOBILE & TABLET TABS, PILLS & CIRCLES POLISH (OVERALL SITE)
+   ================================================================ */
+.brand-badge,
+.channel-icon-box,
+.project-card-arrow,
+.slider-btn,
+.cta-arrow-circle,
+.cta-icon-circle,
+.modal-close-btn,
+.success-icon-box {
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+}
+
+@media (max-width: 768px) {
+  .project-banner-badges {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .testimonial-rating-row {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .testimonial-rating-row .ml-3 {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Projects Filter Bar: crisp 3-tab single-row segmented bar */
+  .filter-tabs-wrapper {
+    margin-bottom: 28px;
+  }
+  .filter-tabs-bar {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    padding: 5px;
+    border-radius: 14px;
+  }
+  .filter-btn {
+    border-radius: 10px;
+    padding: 9px 6px;
+    font-size: 0.75rem;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Customizer Workbench Tab Switcher & Viewport Controls */
+  .workbench-tab-switcher {
+    border-radius: 14px;
+    padding: 4px;
+    gap: 4px;
+  }
+  .tab-btn {
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 0.78rem;
+  }
+  .viewport-pill {
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 0.76rem;
+  }
+
+  /* Contact Project-Type Chips: clean 2-col rounded grid instead of puffy ovals */
+  .type-pills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .type-pill {
+    border-radius: 12px;
+    padding: 10px 10px;
+    font-size: 0.76rem;
+    line-height: 1.3;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .type-pill:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  /* Hero & Card Pills: prevent multi-line bloated pill shapes */
+  .hero-badge-row {
+    gap: 8px;
+  }
+  .hero-vibe-badge,
+  .hero-store-pill-link,
+  .store-card-url-pill,
+  .store-floating-badge,
+  .badge-pill,
+  .project-metric-pill,
+  .social-pill-link,
+  .footer-time-badge {
+    border-radius: 10px;
+    max-width: 100%;
+    font-size: 0.74rem;
+    padding: 5px 10px;
+  }
+  .pwd-copy-pill,
+  .btn-copy-pass {
+    border-radius: 8px;
+  }
+  .store-action-row {
+    flex-wrap: wrap;
+  }
+  .btn-store-visit,
+  .btn-store-copy-pass,
+  .btn-primary,
+  .btn-secondary,
+  .btn-live-store-preview {
+    border-radius: 12px;
+  }
+  .hero-cta-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .btn-hero-primary,
+  .btn-hero-secondary {
+    width: 100%;
+    justify-content: center;
+    border-radius: 14px;
+  }
+  .academic-pill {
+    border-radius: 12px;
+  }
+  .modal-footer {
+    justify-content: stretch;
+  }
+  .modal-footer > * {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
